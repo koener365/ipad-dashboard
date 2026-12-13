@@ -1,0 +1,35 @@
+name: Dashboard
+options:
+  bundleIdPrefix: com.example.dashboard   # in Xcode/hier auf eigene Kennung ändern
+  deploymentTarget:
+    iOS: "18.0"
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    TARGETED_DEVICE_FAMILY: "2"           # nur iPad
+    DEVELOPMENT_TEAM: ""                  # deine Team-ID, oder in Xcode unter Signing wählen
+    CODE_SIGN_STYLE: Automatic
+targets:
+  Dashboard:
+    type: application
+    platform: iOS
+    sources:
+      - Dashboard
+    entitlements:
+      path: Dashboard/Dashboard.entitlements
+      properties:
+        com.apple.developer.homekit: true
+        com.apple.developer.weatherkit: true
+    info:
+      path: Dashboard/Info.plist
+      properties:
+        CFBundleDisplayName: Dashboard
+        UILaunchScreen: {}
+        UIRequiresFullScreen: true
+        UISupportedInterfaceOrientations~ipad:
+          - UIInterfaceOrientationLandscapeLeft
+          - UIInterfaceOrientationLandscapeRight
+          - UIInterfaceOrientationPortrait
+          - UIInterfaceOrientationPortraitUpsideDown
+        NSHomeKitUsageDescription: "Das Dashboard zeigt und steuert die Geräte und Szenen deines Zuhauses."
+        NSLocationWhenInUseUsageDescription: "Dein Standort wird nur für die Wettervorhersage verwendet."
